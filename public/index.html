@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodePic | Secure Vault</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-user-secret"></i> CodePic</h1>
+            <p>Encrypt. Share. Self-Destruct.</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="showTab('encrypt')">Encrypt Image</button>
+            <button class="tab-btn" onclick="showTab('decrypt')">Decrypt Token</button>
+        </div>
+
+        <div id="encrypt" class="tab-content active">
+            <div class="card">
+                <div id="uploadSection">
+                    <div class="upload-area" id="uploadArea">
+                        <i class="fas fa-fingerprint fa-3x"></i>
+                        <p>Drop Image or Click to Upload</p>
+                        <input type="file" id="imageInput" accept="image/*" hidden>
+                    </div>
+                    
+                    <div id="previewContainer" class="hidden">
+                        <img id="imagePreview" src="" alt="Preview">
+                    </div>
+
+                    <div class="control-panel">
+                        
+                        <div class="control-item full-width">
+                            <label><i class="fas fa-key"></i> Password (Optional)</label>
+                            <input type="password" id="encryptPassword" placeholder="Set a secure password">
+                        </div>
+
+                        <div class="control-item full-width">
+                            <label><i class="fas fa-hourglass-half"></i> Auto-Delete After:</label>
+                            <div class="time-inputs">
+                                <div class="time-field">
+                                    <input type="number" id="expDays" placeholder="0" min="0">
+                                    <span>Days</span>
+                                </div>
+                                <div class="time-field">
+                                    <input type="number" id="expHours" placeholder="0" min="0" max="23">
+                                    <span>Hrs</span>
+                                </div>
+                                <div class="time-field">
+                                    <input type="number" id="expMins" placeholder="0" min="0" max="59">
+                                    <span>Mins</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="control-item checkbox-item">
+                            <input type="checkbox" id="oneTimeView">
+                            <label for="oneTimeView">
+                                <i class="fas fa-bomb"></i> Burn after 1 view
+                            </label>
+                        </div>
+
+                        <div class="control-item checkbox-item">
+                            <input type="checkbox" id="allowDownload" checked>
+                            <label for="allowDownload" style="color: var(--primary);">
+                                <i class="fas fa-download"></i> Allow Download
+                            </label>
+                        </div>
+
+                    </div>
+
+                    <button class="action-btn" onclick="encryptImage()">
+                        <i class="fas fa-shield-alt"></i> Encrypt Image
+                    </button>
+                </div>
+
+                <div id="resultArea" class="hidden" style="text-align: center;">
+                    <i class="fas fa-check-circle" style="color: #28a745; font-size: 3rem; margin-bottom: 10px;"></i>
+                    <h3>Encrypted Successfully!</h3>
+                    
+                    <div id="qrcode" style="display: flex; justify-content: center; margin: 15px auto; background: white; padding: 10px; border-radius: 10px; width: fit-content;"></div>
+
+                    <div class="token-display">
+                        <span id="generatedToken">...</span>
+                        <button onclick="copyToken()"><i class="fas fa-copy"></i></button>
+                    </div>
+
+                    <button class="action-btn secondary" onclick="downloadTxtFile()">
+                        <i class="fas fa-file-download"></i> Save Credentials
+                    </button>
+                    
+                    <button class="tab-btn" onclick="location.reload()" style="margin-top: 15px; width: 100%;">Encrypt Another</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="decrypt" class="tab-content">
+            <div class="card">
+                <div class="input-group">
+                    <label>Secure Token:</label>
+                    <input type="text" id="decryptToken" placeholder="Paste token here">
+                </div>
+
+                <button class="action-btn" onclick="checkToken()">Find Image</button>
+
+                <div id="passwordPrompt" class="hidden">
+                    <div class="input-group" style="margin-top: 15px;">
+                        <label style="color: #ff4757;"><i class="fas fa-lock"></i> Password Required:</label>
+                        <input type="password" id="decryptPassword">
+                    </div>
+                    <button class="action-btn secondary" onclick="unlockImage()">Unlock Image</button>
+                </div>
+
+                <div id="decryptedImageArea" class="hidden">
+                    <h3 style="color: var(--primary);">Decrypted Content:</h3>
+                    
+                    <div id="burnWarning" class="hidden" style="background: #ff4757; color: white; padding: 10px; border-radius: 5px; margin-bottom: 10px; font-size: 0.8rem;">
+                        <i class="fas fa-fire"></i> This image has been deleted from the server (One-time view).
+                    </div>
+
+                    <img id="finalImage" src="" alt="Secret Image">
+                    
+                    <a id="downloadLink" href="#" download="secret_image.png" class="download-btn hidden">
+                        <i class="fas fa-download"></i> Save Image
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer><p>&copy; 2025 CodePic by Veldar Creative.</p></footer>
+    <script src="script.js"></script>
+</body>
+</html>
